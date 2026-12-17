@@ -6,6 +6,7 @@ order and payment states stored as immutable snapshots.
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from enum import Enum
 from typing import Mapping
@@ -108,6 +109,8 @@ class Order:
     """In-memory, per-order aggregate managing state transitions via immutable snapshots."""
 
     def __init__(self, order_id: str) -> None:
+        if not isinstance(order_id, str) or not order_id.strip():
+            raise ValueError("order_id must be a non-empty string")
         self.order_id = order_id
         self._current_snapshot = OrderSnapshot(
             order_id=order_id,
@@ -143,6 +146,57 @@ class Order:
     @property
     def consumed_events(self) -> dict[str, Event]:
         return dict(self._consumed_events)
+
+    def export_journal(self) -> str:
+        """Serialize committed events in order, excluding retries and failed attempts."""
+        return json.dumps(
+            {
+                "schema_version": 1,
+                "order_id": self.order_id,
+                "events": [
+                    {
+                        "event_id": event.event_id,
+                        "event_type": event.event_type.value,
+                        "payload": event.payload_dict,
+                    }
+                    for event in self._consumed_events.values()
+                ],
+            },
+            ensure_ascii=False,
+            sort_keys=True,
+        )
+
+    @classmethod
+    def from_journal(cls, journal: str) -> Order:
+        """Rebuild snapshots and replay protection using the normal transition rules."""
+        def unique_keys(pairs):
+            result = dict(pairs)
+            if len(result) != len(pairs):
+                raise ValueError("Duplicate JSON key in journal")
+            return result
+
+        data = json.loads(journal, object_pairs_hook=unique_keys)
+        if not isinstance(data, dict) or set(data) != {"schema_version", "order_id", "events"}:
+            raise ValueError("Expected schema_version, order_id and events")
+        if type(data["schema_version"]) is not int or data["schema_version"] != 1:
+            raise ValueError("Unsupported journal schema")
+        if not isinstance(data["events"], list):
+            raise ValueError("events must be a list")
+
+        order = cls(data["order_id"])
+        for index, item in enumerate(data["events"]):
+            try:
+                if not isinstance(item, dict) or set(item) != {"event_id", "event_type", "payload"}:
+                    raise ValueError("Expected event_id, event_type and payload")
+                if not isinstance(item["payload"], dict):
+                    raise ValueError("payload must be an object")
+                event = Event(item["event_id"], EventType(item["event_type"]), item["payload"])
+                if event.event_id in order._consumed_events:
+                    raise ValueError("Duplicate committed event ID")
+                order.apply(event)
+            except (TypeError, ValueError, OrderFlowError) as exc:
+                raise ValueError(f"Invalid events[{index}]: {exc}") from exc
+        return order
 
     def apply(self, event: Event) -> OrderSnapshot:
         """Apply an event to the order, advancing state if valid.

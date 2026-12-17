@@ -28,3 +28,23 @@ python3 -m unittest -v
 `Order.apply(event)` 对同 ID、同类型和同内容的重放返回当前快照。ID 已使用但内容不同则抛出 `EventConflictError`。状态转换失败时，版本和状态都保持原样，事件 ID 仍可重试。例如，系统可在付款补到后重新处理此前错序送达的拒单事件。
 
 事件载荷使用字符串键，值可为字符串或整数。处理记录在单进程内按订单隔离，调用方负责按序处理同一订单。付款和退款由本地事件模拟，状态会随进程退出而清空。
+
+## 保存并恢复订单
+
+`export_journal()` 按提交顺序导出 JSON。失败的尝试和重复回调不会额外占用版本。调用方可自行保存这段文本，重启后通过 `from_journal()` 重建历史和已处理的事件 ID。
+
+```python
+from order_flow import Order
+
+order = Order("campus-42")
+order.record_payment_success("pay", 1250)
+order.vendor_reject("reject", "已售罄")
+saved = order.export_journal()
+
+restored = Order.from_journal(saved)
+restored.record_refund_success("refund")
+assert restored.version == 3
+assert restored.record_payment_success("pay", 1250).version == 3
+```
+
+格式版本为 1。恢复时逐条检查转换规则，重复的事件 ID、错误的字段类型和非法顺序会引发 `ValueError`。日志含原始事件载荷，仅适合本地模拟。请自行保管日志，恢复过程无法证明日志来源或检测所有删改。
