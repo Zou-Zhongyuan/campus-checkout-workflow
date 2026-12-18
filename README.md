@@ -8,7 +8,23 @@
 
 *Figure 1.* The shortest trace exposing the injected [lost-refund fault](verification/faults.py). Only 12 of 137,560 sequences in this experiment expose it. The unmodified implementation follows the upper branch.
 
-## Three questions, three checks
+## Do seven probes transfer across implementations?
+
+We executed **four published libraries under six configurations** on fresh copies of the same 46 histories. A callback can reveal a cached response, a conflict or an invocation. The table counts a pair if any probe distinguishes its two histories using that handling class and the result code.
+
+| Identity rule | Tested integrations | Pairs separated with all 18 probes | Fewest probes for all 216 |
+| --- | --- | ---: | ---: |
+| Key plus body validation | Node core, Montréal, Express v3, validated Powertools | 216 | 7 |
+| Whole event | Default Powertools | 216 | 11 |
+| Key alone | Key-only Powertools | 111 | Impossible |
+
+These are **4,968 terminal observations** in a controlled in-process harness. Only the first row recovers the original optimum. A second proof derives the whole-event bound. For each of 48 replays after a later commit, every library returned the original version. The local model returns the current version.
+
+[Cross-system study and proof](external/) · [Matched observations](external/observations.csv) · [Exact, greedy and uniform budgets](evidence/) · [Related work and scope](RELATED_WORK.md)
+
+A separate [event-key audit](evidence/#field-audit-of-candidate-event-keys) scans 1,595,923 procurement events and two retail sheets. Within purchase items, grouping by activity, value and time leaves 132,906 rows beyond the first in their group. The supplied event ID leaves zero. Repetitions have no transport-level retry labels. The audit measures information loss under grouping and cannot establish duplicate charges.
+
+## Three questions about the reference implementation
 
 | Question | Method | Result in this study |
 | --- | --- | --- |
@@ -20,12 +36,13 @@ The first result generalizes within the stated model. For **n ≥ 3 IDs and q �
 
 ## Reproduce
 
-Python 3.10+ with the standard library and SQLite 3.24+ suffices. No payment account or network calls are involved.
+The core checks below require Python 3.10+ with the standard library and SQLite 3.24+. The [library replication](external/#reproduce) adds pinned Node and Python dependencies. The [record audit](evidence/#field-audit-of-candidate-event-keys) requires two public archives. No payment account or network calls are involved.
 
 ```sh
 python3 order_flow.py
 python3 -m unittest discover -v
 python3 observability.py --check
+python3 -m evidence.probes --check
 python3 -m verification --check
 python3 -m durable.experiment --check
 ```
