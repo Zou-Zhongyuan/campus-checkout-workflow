@@ -23,3 +23,11 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -v
       - run: python order_flow.py
+      - name: Check the history graph and minimum probe sets
+        run: python observability.py --check
+      - name: Replay the complete bounded fault study
+        run: python -m verification --check --unmerged
+      - name: Check grouped counting against the same data
+        run: python -m verification --check
+      - name: Exercise competing writers and abrupt process exits
+        run: python -m durable.experiment --check

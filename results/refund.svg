@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="390" viewBox="0 0 1040 390" role="img" aria-labelledby="title desc">
+<title id="title">Shortest counterexample for the seeded lost-refund fault</title>
+<desc id="desc">Both paths pay, reject and restore at version two. On the refund callback the specification advances to version three, while the faulty implementation stays at version two.</desc>
+<rect width="1040" height="390" fill="#0c342d" rx="16"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="white">
+ <text x="44" y="45" font-size="15" font-weight="bold" fill="#9ceec5" letter-spacing="2">CAMPUS CHECKOUT   /   FAULT INJECTION</text>
+ <text x="44" y="89" font-size="34" font-weight="bold" letter-spacing="-1">A restart hides a fault until the next refund.</text>
+ <g stroke="#34564e" stroke-dasharray="4 6">
+  <path d="M91 142H985M91 196H985M91 250H985M91 304H985"/>
+  <path d="M120 142V304M294 142V304M468 142V304M642 142V304M816 142V304"/>
+ </g>
+ <g fill="#c3d9d0" font-size="16" font-family="Menlo,monospace">
+  <text x="45" y="148">v3</text><text x="45" y="202">v2</text>
+  <text x="45" y="256">v1</text><text x="45" y="310">v0</text>
+ </g>
+ <path d="M120 304L294 250L468 196H642" stroke-width="4" fill="none" stroke="#f7fffc"/>
+ <path d="M642 196L816 142" stroke-width="4" fill="none" stroke="#85efbf"/>
+ <path d="M642 196H816" stroke-width="4" stroke-dasharray="9 6" stroke="#ffae78"/>
+ <g fill="#fff" stroke="#0c342d" stroke-width="3">
+  <circle cx="120" cy="304" r="8"/><circle cx="294" cy="250" r="8"/>
+  <circle cx="468" cy="196" r="8"/><circle cx="642" cy="196" r="8"/>
+  <circle cx="816" cy="142" r="9" fill="#85efbf"/><rect x="808" y="188" width="16" height="16" fill="#ffae78"/>
+ </g>
+ <g font-size="18" font-weight="bold">
+  <text x="837" y="148" fill="#85efbf">Refunded</text>
+  <text x="837" y="202" fill="#ffae78">Still pending</text>
+ </g>
+ <g font-size="17" text-anchor="middle" fill="#e0ece7">
+  <text x="120" y="347">New order</text><text x="294" y="347">A · Pay</text>
+  <text x="468" y="347">B · Reject</text><text x="642" y="347">Restore</text>
+  <text x="816" y="347">C · Refund</text>
+ </g>
+</g></svg>

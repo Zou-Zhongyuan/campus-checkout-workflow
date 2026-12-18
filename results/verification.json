@@ -1,0 +1,952 @@
+{
+  "schema_version": 1,
+  "alphabet": [
+    {
+      "event_id": "A",
+      "event_type": "PAYMENT_SUCCESS",
+      "payload": {
+        "amount_cents": 1250
+      }
+    },
+    {
+      "event_id": "A",
+      "event_type": "PAYMENT_SUCCESS",
+      "payload": {
+        "amount_cents": 1251
+      }
+    },
+    {
+      "event_id": "A",
+      "event_type": "VENDOR_REJECT",
+      "payload": {}
+    },
+    {
+      "event_id": "A",
+      "event_type": "VENDOR_ACCEPT",
+      "payload": {}
+    },
+    {
+      "event_id": "A",
+      "event_type": "PAYMENT_REFUND_SUCCESS",
+      "payload": {}
+    },
+    {
+      "event_id": "A",
+      "event_type": "CANCEL_BEFORE_PAYMENT",
+      "payload": {}
+    },
+    {
+      "event_id": "B",
+      "event_type": "PAYMENT_SUCCESS",
+      "payload": {
+        "amount_cents": 1250
+      }
+    },
+    {
+      "event_id": "B",
+      "event_type": "PAYMENT_SUCCESS",
+      "payload": {
+        "amount_cents": 1251
+      }
+    },
+    {
+      "event_id": "B",
+      "event_type": "VENDOR_REJECT",
+      "payload": {}
+    },
+    {
+      "event_id": "B",
+      "event_type": "VENDOR_ACCEPT",
+      "payload": {}
+    },
+    {
+      "event_id": "B",
+      "event_type": "PAYMENT_REFUND_SUCCESS",
+      "payload": {}
+    },
+    {
+      "event_id": "B",
+      "event_type": "CANCEL_BEFORE_PAYMENT",
+      "payload": {}
+    },
+    {
+      "event_id": "C",
+      "event_type": "PAYMENT_SUCCESS",
+      "payload": {
+        "amount_cents": 1250
+      }
+    },
+    {
+      "event_id": "C",
+      "event_type": "PAYMENT_SUCCESS",
+      "payload": {
+        "amount_cents": 1251
+      }
+    },
+    {
+      "event_id": "C",
+      "event_type": "VENDOR_REJECT",
+      "payload": {}
+    },
+    {
+      "event_id": "C",
+      "event_type": "VENDOR_ACCEPT",
+      "payload": {}
+    },
+    {
+      "event_id": "C",
+      "event_type": "PAYMENT_REFUND_SUCCESS",
+      "payload": {}
+    },
+    {
+      "event_id": "C",
+      "event_type": "CANCEL_BEFORE_PAYMENT",
+      "payload": {}
+    },
+    {
+      "event_id": null,
+      "event_type": "RESTORE",
+      "payload": {}
+    }
+  ],
+  "summary": {
+    "depth": 4,
+    "alphabet_size": 19,
+    "traces": 137560,
+    "mismatches": 0,
+    "journals": 46,
+    "state_pairs": 6,
+    "outcomes": {
+      "commit": 22551,
+      "invalid": 64443,
+      "restore": 7240,
+      "replay": 7221,
+      "conflict": 36105
+    },
+    "contexts": {
+      "payload_conflict": 4086,
+      "type_conflict": 32019,
+      "delivery_after_restore": 19170,
+      "commit_on_retry": 864
+    },
+    "mutants": 8,
+    "detected": 8
+  },
+  "by_depth": [
+    {
+      "depth": 1,
+      "traces": 19,
+      "outcomes": {
+        "commit": 9,
+        "invalid": 9,
+        "restore": 1
+      }
+    },
+    {
+      "depth": 2,
+      "traces": 361,
+      "outcomes": {
+        "replay": 9,
+        "conflict": 45,
+        "invalid": 174,
+        "commit": 114,
+        "restore": 19
+      }
+    },
+    {
+      "depth": 3,
+      "traces": 6859,
+      "outcomes": {
+        "replay": 285,
+        "conflict": 1425,
+        "invalid": 3276,
+        "commit": 1512,
+        "restore": 361
+      }
+    },
+    {
+      "depth": 4,
+      "traces": 130321,
+      "outcomes": {
+        "replay": 6927,
+        "conflict": 34635,
+        "invalid": 60984,
+        "commit": 20916,
+        "restore": 6859
+      }
+    }
+  ],
+  "suites": [
+    {
+      "id": "commit_only",
+      "traces": 45,
+      "detected": [
+        "refund_noop"
+      ]
+    },
+    {
+      "id": "commit_then_any",
+      "traces": 874,
+      "detected": [
+        "refund_noop",
+        "payload_blind",
+        "type_blind",
+        "late_dedup",
+        "stale_replay",
+        "truncated_restore"
+      ]
+    },
+    {
+      "id": "bounded",
+      "traces": 137560,
+      "detected": [
+        "refund_noop",
+        "payload_blind",
+        "type_blind",
+        "late_dedup",
+        "stale_replay",
+        "truncated_restore",
+        "negative_cache",
+        "lost_refund"
+      ]
+    }
+  ],
+  "mutants": [
+    {
+      "id": "refund_noop",
+      "description": "A refund acknowledgement returns success without settling a pending refund.",
+      "depth": 3,
+      "differences": [
+        "outcome",
+        "payment_state",
+        "version",
+        "last_event_id",
+        "current_snapshot",
+        "order_properties",
+        "history",
+        "consumed_events",
+        "journal"
+      ],
+      "trace": [
+        {
+          "event_id": "A",
+          "event_type": "PAYMENT_SUCCESS",
+          "payload": {
+            "amount_cents": 1250
+          },
+          "expected": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "AWAITING_VENDOR",
+            "payment_state": "PAID",
+            "version": 1,
+            "last_event_id": "A"
+          },
+          "observed": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "AWAITING_VENDOR",
+            "payment_state": "PAID",
+            "version": 1,
+            "last_event_id": "A"
+          },
+          "differences": []
+        },
+        {
+          "event_id": "B",
+          "event_type": "VENDOR_REJECT",
+          "payload": {},
+          "expected": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "REJECTED",
+            "payment_state": "REFUND_PENDING",
+            "version": 2,
+            "last_event_id": "B"
+          },
+          "observed": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "REJECTED",
+            "payment_state": "REFUND_PENDING",
+            "version": 2,
+            "last_event_id": "B"
+          },
+          "differences": []
+        },
+        {
+          "event_id": "C",
+          "event_type": "PAYMENT_REFUND_SUCCESS",
+          "payload": {},
+          "expected": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "REJECTED",
+            "payment_state": "REFUNDED",
+            "version": 3,
+            "last_event_id": "C"
+          },
+          "observed": {
+            "outcome": "replay",
+            "order_id": "campus-42",
+            "order_state": "REJECTED",
+            "payment_state": "REFUND_PENDING",
+            "version": 2,
+            "last_event_id": "B"
+          },
+          "differences": [
+            "outcome",
+            "payment_state",
+            "version",
+            "last_event_id",
+            "current_snapshot",
+            "order_properties",
+            "history",
+            "consumed_events",
+            "journal"
+          ]
+        }
+      ],
+      "first_mismatches_by_depth": [
+        0,
+        0,
+        12,
+        516
+      ],
+      "detected_traces": 756
+    },
+    {
+      "id": "payload_blind",
+      "description": "Deduplication ignores the payload when the ID and type match.",
+      "depth": 2,
+      "differences": [
+        "outcome"
+      ],
+      "trace": [
+        {
+          "event_id": "A",
+          "event_type": "PAYMENT_SUCCESS",
+          "payload": {
+            "amount_cents": 1250
+          },
+          "expected": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "AWAITING_VENDOR",
+            "payment_state": "PAID",
+            "version": 1,
+            "last_event_id": "A"
+          },
+          "observed": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "AWAITING_VENDOR",
+            "payment_state": "PAID",
+            "version": 1,
+            "last_event_id": "A"
+          },
+          "differences": []
+        },
+        {
+          "event_id": "A",
+          "event_type": "PAYMENT_SUCCESS",
+          "payload": {
+            "amount_cents": 1251
+          },
+          "expected": {
+            "outcome": "conflict",
+            "order_id": "campus-42",
+            "order_state": "AWAITING_VENDOR",
+            "payment_state": "PAID",
+            "version": 1,
+            "last_event_id": "A"
+          },
+          "observed": {
+            "outcome": "replay",
+            "order_id": "campus-42",
+            "order_state": "AWAITING_VENDOR",
+            "payment_state": "PAID",
+            "version": 1,
+            "last_event_id": "A"
+          },
+          "differences": [
+            "outcome"
+          ]
+        }
+      ],
+      "first_mismatches_by_depth": [
+        0,
+        6,
+        168,
+        3624
+      ],
+      "detected_traces": 9270
+    },
+    {
+      "id": "type_blind",
+      "description": "Deduplication ignores the type when the ID and payload match.",
+      "depth": 2,
+      "differences": [
+        "outcome"
+      ],
+      "trace": [
+        {
+          "event_id": "A",
+          "event_type": "CANCEL_BEFORE_PAYMENT",
+          "payload": {},
+          "expected": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "CANCELLED",
+            "payment_state": "CANCELLED",
+            "version": 1,
+            "last_event_id": "A"
+          },
+          "observed": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "CANCELLED",
+            "payment_state": "CANCELLED",
+            "version": 1,
+            "last_event_id": "A"
+          },
+          "differences": []
+        },
+        {
+          "event_id": "A",
+          "event_type": "VENDOR_REJECT",
+          "payload": {},
+          "expected": {
+            "outcome": "conflict",
+            "order_id": "campus-42",
+            "order_state": "CANCELLED",
+            "payment_state": "CANCELLED",
+            "version": 1,
+            "last_event_id": "A"
+          },
+          "observed": {
+            "outcome": "replay",
+            "order_id": "campus-42",
+            "order_state": "CANCELLED",
+            "payment_state": "CANCELLED",
+            "version": 1,
+            "last_event_id": "A"
+          },
+          "differences": [
+            "outcome"
+          ]
+        }
+      ],
+      "first_mismatches_by_depth": [
+        0,
+        9,
+        306,
+        7632
+      ],
+      "detected_traces": 17181
+    },
+    {
+      "id": "late_dedup",
+      "description": "A lifecycle guard rejects exact duplicates before replay handling.",
+      "depth": 2,
+      "differences": [
+        "outcome"
+      ],
+      "trace": [
+        {
+          "event_id": "A",
+          "event_type": "PAYMENT_SUCCESS",
+          "payload": {
+            "amount_cents": 1250
+          },
+          "expected": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "AWAITING_VENDOR",
+            "payment_state": "PAID",
+            "version": 1,
+            "last_event_id": "A"
+          },
+          "observed": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "AWAITING_VENDOR",
+            "payment_state": "PAID",
+            "version": 1,
+            "last_event_id": "A"
+          },
+          "differences": []
+        },
+        {
+          "event_id": "A",
+          "event_type": "PAYMENT_SUCCESS",
+          "payload": {
+            "amount_cents": 1250
+          },
+          "expected": {
+            "outcome": "replay",
+            "order_id": "campus-42",
+            "order_state": "AWAITING_VENDOR",
+            "payment_state": "PAID",
+            "version": 1,
+            "last_event_id": "A"
+          },
+          "observed": {
+            "outcome": "invalid",
+            "order_id": "campus-42",
+            "order_state": "AWAITING_VENDOR",
+            "payment_state": "PAID",
+            "version": 1,
+            "last_event_id": "A"
+          },
+          "differences": [
+            "outcome"
+          ]
+        }
+      ],
+      "first_mismatches_by_depth": [
+        0,
+        9,
+        276,
+        6408
+      ],
+      "detected_traces": 15357
+    },
+    {
+      "id": "stale_replay",
+      "description": "A replay returns the original receipt even after later commits.",
+      "depth": 3,
+      "differences": [
+        "order_state",
+        "payment_state",
+        "version",
+        "last_event_id"
+      ],
+      "trace": [
+        {
+          "event_id": "A",
+          "event_type": "PAYMENT_SUCCESS",
+          "payload": {
+            "amount_cents": 1250
+          },
+          "expected": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "AWAITING_VENDOR",
+            "payment_state": "PAID",
+            "version": 1,
+            "last_event_id": "A"
+          },
+          "observed": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "AWAITING_VENDOR",
+            "payment_state": "PAID",
+            "version": 1,
+            "last_event_id": "A"
+          },
+          "differences": []
+        },
+        {
+          "event_id": "B",
+          "event_type": "VENDOR_REJECT",
+          "payload": {},
+          "expected": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "REJECTED",
+            "payment_state": "REFUND_PENDING",
+            "version": 2,
+            "last_event_id": "B"
+          },
+          "observed": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "REJECTED",
+            "payment_state": "REFUND_PENDING",
+            "version": 2,
+            "last_event_id": "B"
+          },
+          "differences": []
+        },
+        {
+          "event_id": "A",
+          "event_type": "PAYMENT_SUCCESS",
+          "payload": {
+            "amount_cents": 1250
+          },
+          "expected": {
+            "outcome": "replay",
+            "order_id": "campus-42",
+            "order_state": "REJECTED",
+            "payment_state": "REFUND_PENDING",
+            "version": 2,
+            "last_event_id": "B"
+          },
+          "observed": {
+            "outcome": "replay",
+            "order_id": "campus-42",
+            "order_state": "AWAITING_VENDOR",
+            "payment_state": "PAID",
+            "version": 1,
+            "last_event_id": "A"
+          },
+          "differences": [
+            "order_state",
+            "payment_state",
+            "version",
+            "last_event_id"
+          ]
+        }
+      ],
+      "first_mismatches_by_depth": [
+        0,
+        0,
+        24,
+        1044
+      ],
+      "detected_traces": 1524
+    },
+    {
+      "id": "truncated_restore",
+      "description": "Recovery omits the last commit.",
+      "depth": 2,
+      "differences": [
+        "order_state",
+        "payment_state",
+        "version",
+        "last_event_id",
+        "current_snapshot",
+        "order_properties",
+        "history",
+        "consumed_events",
+        "journal"
+      ],
+      "trace": [
+        {
+          "event_id": "A",
+          "event_type": "PAYMENT_SUCCESS",
+          "payload": {
+            "amount_cents": 1250
+          },
+          "expected": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "AWAITING_VENDOR",
+            "payment_state": "PAID",
+            "version": 1,
+            "last_event_id": "A"
+          },
+          "observed": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "AWAITING_VENDOR",
+            "payment_state": "PAID",
+            "version": 1,
+            "last_event_id": "A"
+          },
+          "differences": []
+        },
+        {
+          "event_id": null,
+          "event_type": "RESTORE",
+          "payload": {},
+          "expected": {
+            "outcome": "restore",
+            "order_id": "campus-42",
+            "order_state": "AWAITING_VENDOR",
+            "payment_state": "PAID",
+            "version": 1,
+            "last_event_id": "A"
+          },
+          "observed": {
+            "outcome": "restore",
+            "order_id": "campus-42",
+            "order_state": "PENDING_PAYMENT",
+            "payment_state": "UNPAID",
+            "version": 0,
+            "last_event_id": null
+          },
+          "differences": [
+            "order_state",
+            "payment_state",
+            "version",
+            "last_event_id",
+            "current_snapshot",
+            "order_properties",
+            "history",
+            "consumed_events",
+            "journal"
+          ]
+        }
+      ],
+      "first_mismatches_by_depth": [
+        0,
+        9,
+        252,
+        5436
+      ],
+      "detected_traces": 13905
+    },
+    {
+      "id": "negative_cache",
+      "description": "An invalid result is cached and blocks an identical retry after progress.",
+      "depth": 3,
+      "differences": [
+        "outcome",
+        "order_state",
+        "payment_state",
+        "version",
+        "last_event_id",
+        "current_snapshot",
+        "order_properties",
+        "history",
+        "consumed_events",
+        "journal"
+      ],
+      "trace": [
+        {
+          "event_id": "A",
+          "event_type": "VENDOR_REJECT",
+          "payload": {},
+          "expected": {
+            "outcome": "invalid",
+            "order_id": "campus-42",
+            "order_state": "PENDING_PAYMENT",
+            "payment_state": "UNPAID",
+            "version": 0,
+            "last_event_id": null
+          },
+          "observed": {
+            "outcome": "invalid",
+            "order_id": "campus-42",
+            "order_state": "PENDING_PAYMENT",
+            "payment_state": "UNPAID",
+            "version": 0,
+            "last_event_id": null
+          },
+          "differences": []
+        },
+        {
+          "event_id": "B",
+          "event_type": "PAYMENT_SUCCESS",
+          "payload": {
+            "amount_cents": 1250
+          },
+          "expected": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "AWAITING_VENDOR",
+            "payment_state": "PAID",
+            "version": 1,
+            "last_event_id": "B"
+          },
+          "observed": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "AWAITING_VENDOR",
+            "payment_state": "PAID",
+            "version": 1,
+            "last_event_id": "B"
+          },
+          "differences": []
+        },
+        {
+          "event_id": "A",
+          "event_type": "VENDOR_REJECT",
+          "payload": {},
+          "expected": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "REJECTED",
+            "payment_state": "REFUND_PENDING",
+            "version": 2,
+            "last_event_id": "A"
+          },
+          "observed": {
+            "outcome": "invalid",
+            "order_id": "campus-42",
+            "order_state": "AWAITING_VENDOR",
+            "payment_state": "PAID",
+            "version": 1,
+            "last_event_id": "B"
+          },
+          "differences": [
+            "outcome",
+            "order_state",
+            "payment_state",
+            "version",
+            "last_event_id",
+            "current_snapshot",
+            "order_properties",
+            "history",
+            "consumed_events",
+            "journal"
+          ]
+        }
+      ],
+      "first_mismatches_by_depth": [
+        0,
+        0,
+        24,
+        792
+      ],
+      "detected_traces": 1272
+    },
+    {
+      "id": "lost_refund",
+      "description": "Recovery loses the auxiliary record required to settle a pending refund.",
+      "depth": 4,
+      "differences": [
+        "outcome",
+        "payment_state",
+        "version",
+        "last_event_id",
+        "current_snapshot",
+        "order_properties",
+        "history",
+        "consumed_events",
+        "journal"
+      ],
+      "trace": [
+        {
+          "event_id": "A",
+          "event_type": "PAYMENT_SUCCESS",
+          "payload": {
+            "amount_cents": 1250
+          },
+          "expected": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "AWAITING_VENDOR",
+            "payment_state": "PAID",
+            "version": 1,
+            "last_event_id": "A"
+          },
+          "observed": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "AWAITING_VENDOR",
+            "payment_state": "PAID",
+            "version": 1,
+            "last_event_id": "A"
+          },
+          "differences": []
+        },
+        {
+          "event_id": "B",
+          "event_type": "VENDOR_REJECT",
+          "payload": {},
+          "expected": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "REJECTED",
+            "payment_state": "REFUND_PENDING",
+            "version": 2,
+            "last_event_id": "B"
+          },
+          "observed": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "REJECTED",
+            "payment_state": "REFUND_PENDING",
+            "version": 2,
+            "last_event_id": "B"
+          },
+          "differences": []
+        },
+        {
+          "event_id": null,
+          "event_type": "RESTORE",
+          "payload": {},
+          "expected": {
+            "outcome": "restore",
+            "order_id": "campus-42",
+            "order_state": "REJECTED",
+            "payment_state": "REFUND_PENDING",
+            "version": 2,
+            "last_event_id": "B"
+          },
+          "observed": {
+            "outcome": "restore",
+            "order_id": "campus-42",
+            "order_state": "REJECTED",
+            "payment_state": "REFUND_PENDING",
+            "version": 2,
+            "last_event_id": "B"
+          },
+          "differences": []
+        },
+        {
+          "event_id": "C",
+          "event_type": "PAYMENT_REFUND_SUCCESS",
+          "payload": {},
+          "expected": {
+            "outcome": "commit",
+            "order_id": "campus-42",
+            "order_state": "REJECTED",
+            "payment_state": "REFUNDED",
+            "version": 3,
+            "last_event_id": "C"
+          },
+          "observed": {
+            "outcome": "invalid",
+            "order_id": "campus-42",
+            "order_state": "REJECTED",
+            "payment_state": "REFUND_PENDING",
+            "version": 2,
+            "last_event_id": "B"
+          },
+          "differences": [
+            "outcome",
+            "payment_state",
+            "version",
+            "last_event_id",
+            "current_snapshot",
+            "order_properties",
+            "history",
+            "consumed_events",
+            "journal"
+          ]
+        }
+      ],
+      "first_mismatches_by_depth": [
+        0,
+        0,
+        0,
+        12
+      ],
+      "detected_traces": 12
+    }
+  ],
+  "random_baselines": [
+    {
+      "traces": 45,
+      "expected_detections": 4.900755,
+      "detection_probability": {
+        "refund_noop": 0.219665,
+        "payload_blind": 0.956718,
+        "type_blind": 0.997533,
+        "late_dedup": 0.995146,
+        "stale_replay": 0.394323,
+        "truncated_restore": 0.991739,
+        "negative_cache": 0.341712,
+        "lost_refund": 0.003919
+      }
+    },
+    {
+      "traces": 874,
+      "expected_detections": 7.065319,
+      "detection_probability": {
+        "refund_noop": 0.992029,
+        "payload_blind": 1.0,
+        "type_blind": 1.0,
+        "late_dedup": 1.0,
+        "stale_replay": 0.999943,
+        "truncated_restore": 1.0,
+        "negative_cache": 0.99971,
+        "lost_refund": 0.073637
+      }
+    }
+  ]
+}
