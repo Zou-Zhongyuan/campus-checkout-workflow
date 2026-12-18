@@ -1,0 +1,100 @@
+{
+  "races": [
+    {
+      "scenario": "duplicate",
+      "rounds_per_strategy": 8,
+      "atomic_serial_matches": 8,
+      "split_serial_matches": 8
+    },
+    {
+      "scenario": "same_id_changed_amount",
+      "rounds_per_strategy": 8,
+      "atomic_serial_matches": 8,
+      "split_serial_matches": 0
+    },
+    {
+      "scenario": "opposing_decisions",
+      "rounds_per_strategy": 8,
+      "atomic_serial_matches": 8,
+      "split_serial_matches": 0
+    },
+    {
+      "scenario": "opposing_decisions_at_v1",
+      "rounds_per_strategy": 8,
+      "atomic_serial_matches": 8,
+      "split_serial_matches": 0
+    }
+  ],
+  "process_exits": [
+    {
+      "event": "PAYMENT_SUCCESS",
+      "phase": "before_commit",
+      "expected_version": 0,
+      "reopened_version": 0,
+      "retried_version": 1
+    },
+    {
+      "event": "PAYMENT_SUCCESS",
+      "phase": "after_commit",
+      "expected_version": 0,
+      "reopened_version": 1,
+      "retried_version": 1
+    },
+    {
+      "event": "CANCEL_BEFORE_PAYMENT",
+      "phase": "before_commit",
+      "expected_version": 0,
+      "reopened_version": 0,
+      "retried_version": 1
+    },
+    {
+      "event": "CANCEL_BEFORE_PAYMENT",
+      "phase": "after_commit",
+      "expected_version": 0,
+      "reopened_version": 1,
+      "retried_version": 1
+    },
+    {
+      "event": "VENDOR_ACCEPT",
+      "phase": "before_commit",
+      "expected_version": 1,
+      "reopened_version": 1,
+      "retried_version": 2
+    },
+    {
+      "event": "VENDOR_ACCEPT",
+      "phase": "after_commit",
+      "expected_version": 1,
+      "reopened_version": 2,
+      "retried_version": 2
+    },
+    {
+      "event": "VENDOR_REJECT",
+      "phase": "before_commit",
+      "expected_version": 1,
+      "reopened_version": 1,
+      "retried_version": 2
+    },
+    {
+      "event": "VENDOR_REJECT",
+      "phase": "after_commit",
+      "expected_version": 1,
+      "reopened_version": 2,
+      "retried_version": 2
+    },
+    {
+      "event": "PAYMENT_REFUND_SUCCESS",
+      "phase": "before_commit",
+      "expected_version": 2,
+      "reopened_version": 2,
+      "retried_version": 3
+    },
+    {
+      "event": "PAYMENT_REFUND_SUCCESS",
+      "phase": "after_commit",
+      "expected_version": 2,
+      "reopened_version": 3,
+      "retried_version": 3
+    }
+  ]
+}
