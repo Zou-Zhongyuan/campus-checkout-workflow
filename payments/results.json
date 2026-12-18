@@ -1,0 +1,2383 @@
+{
+  "lock_sha256": "49a5d8942442395f571f2b4070d22b4ac632b210f29cf658ce636a7d255652cf",
+  "rows": [
+    {
+      "calls": [
+        {
+          "outcome": 200,
+          "receipt": "pi_1"
+        }
+      ],
+      "design": [
+        "automatic",
+        "stripe",
+        "default",
+        "ok",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "InvalidRequestError",
+          "outcome": 400
+        }
+      ],
+      "design": [
+        "automatic",
+        "stripe",
+        "default",
+        "400",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 400
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "APIError",
+          "outcome": 409
+        }
+      ],
+      "design": [
+        "automatic",
+        "stripe",
+        "default",
+        "409",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 409
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "RateLimitError",
+          "outcome": 429
+        }
+      ],
+      "design": [
+        "automatic",
+        "stripe",
+        "default",
+        "429",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 429
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "APIError",
+          "outcome": 503
+        }
+      ],
+      "design": [
+        "automatic",
+        "stripe",
+        "default",
+        "503_before",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 503
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "APIError",
+          "outcome": 503
+        }
+      ],
+      "design": [
+        "automatic",
+        "stripe",
+        "default",
+        "503_after",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "APIConnectionError",
+          "outcome": "disconnect"
+        }
+      ],
+      "design": [
+        "automatic",
+        "stripe",
+        "default",
+        "drop_before",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": "disconnect"
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "APIConnectionError",
+          "outcome": "disconnect"
+        }
+      ],
+      "design": [
+        "automatic",
+        "stripe",
+        "default",
+        "drop_after",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": "disconnect"
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "APIError",
+          "outcome": 503
+        }
+      ],
+      "design": [
+        "automatic",
+        "stripe",
+        "default",
+        "503_before_all",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 503
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "APIError",
+          "outcome": 503
+        }
+      ],
+      "design": [
+        "automatic",
+        "stripe",
+        "default",
+        "503_after_all",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "APIConnectionError",
+          "outcome": "disconnect"
+        }
+      ],
+      "design": [
+        "automatic",
+        "stripe",
+        "default",
+        "drop_before_all",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": "disconnect"
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "APIConnectionError",
+          "outcome": "disconnect"
+        }
+      ],
+      "design": [
+        "automatic",
+        "stripe",
+        "default",
+        "drop_after_all",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": "disconnect"
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "outcome": 200,
+          "receipt": "pi_1"
+        }
+      ],
+      "design": [
+        "automatic",
+        "stripe",
+        2,
+        "ok",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "InvalidRequestError",
+          "outcome": 400
+        }
+      ],
+      "design": [
+        "automatic",
+        "stripe",
+        2,
+        "400",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 400
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "outcome": 200,
+          "receipt": "pi_1"
+        }
+      ],
+      "design": [
+        "automatic",
+        "stripe",
+        2,
+        "409",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 409
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "RateLimitError",
+          "outcome": 429
+        }
+      ],
+      "design": [
+        "automatic",
+        "stripe",
+        2,
+        "429",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 429
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "outcome": 200,
+          "receipt": "pi_1"
+        }
+      ],
+      "design": [
+        "automatic",
+        "stripe",
+        2,
+        "503_before",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "outcome": 200,
+          "receipt": "pi_1"
+        }
+      ],
+      "design": [
+        "automatic",
+        "stripe",
+        2,
+        "503_after",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "outcome": 200,
+          "receipt": "pi_1"
+        }
+      ],
+      "design": [
+        "automatic",
+        "stripe",
+        2,
+        "drop_before",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": "disconnect"
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "outcome": 200,
+          "receipt": "pi_1"
+        }
+      ],
+      "design": [
+        "automatic",
+        "stripe",
+        2,
+        "drop_after",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": "disconnect"
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "APIError",
+          "outcome": 503
+        }
+      ],
+      "design": [
+        "automatic",
+        "stripe",
+        2,
+        "503_before_all",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 503
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "APIError",
+          "outcome": 503
+        }
+      ],
+      "design": [
+        "automatic",
+        "stripe",
+        2,
+        "503_after_all",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "APIConnectionError",
+          "outcome": "disconnect"
+        }
+      ],
+      "design": [
+        "automatic",
+        "stripe",
+        2,
+        "drop_before_all",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": "disconnect"
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": "disconnect"
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": "disconnect"
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "APIConnectionError",
+          "outcome": "disconnect"
+        }
+      ],
+      "design": [
+        "automatic",
+        "stripe",
+        2,
+        "drop_after_all",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": "disconnect"
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": "disconnect"
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": "disconnect"
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "outcome": 200,
+          "receipt": "pi_2"
+        }
+      ],
+      "design": [
+        "receiver",
+        "stripe",
+        2,
+        "503_after",
+        "stable",
+        "ignore"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 2,
+          "effects": 2,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "APIError",
+          "outcome": 503
+        }
+      ],
+      "design": [
+        "receiver",
+        "stripe",
+        2,
+        "503_after_all",
+        "stable",
+        "ignore"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 2,
+          "effects": 2,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 3,
+          "effects": 3,
+          "key": "K1",
+          "response": 503
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "APIError",
+          "outcome": 503
+        },
+        {
+          "outcome": 200,
+          "receipt": "pi_1"
+        }
+      ],
+      "design": [
+        "resubmit",
+        "stripe",
+        0,
+        "503_after",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 2,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "APIError",
+          "outcome": 503
+        },
+        {
+          "outcome": 200,
+          "receipt": "pi_2"
+        }
+      ],
+      "design": [
+        "resubmit",
+        "stripe",
+        0,
+        "503_after",
+        "fresh",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 2,
+          "effect": 2,
+          "effects": 2,
+          "key": "K2",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "APIError",
+          "outcome": 503
+        },
+        {
+          "outcome": 200,
+          "receipt": "pi_2"
+        }
+      ],
+      "design": [
+        "resubmit",
+        "stripe",
+        0,
+        "503_after",
+        "stable",
+        "ignore"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 2,
+          "effect": 2,
+          "effects": 2,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "APIError",
+          "outcome": 503
+        },
+        {
+          "outcome": 200,
+          "receipt": "pi_2"
+        }
+      ],
+      "design": [
+        "resubmit",
+        "stripe",
+        0,
+        "503_after",
+        "generated",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 2,
+          "effect": 2,
+          "effects": 2,
+          "key": "K2",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "outcome": 200,
+          "receipt": "pi_1"
+        }
+      ],
+      "design": [
+        "automatic_key",
+        "stripe",
+        2,
+        "503_after",
+        "generated",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "outcome": 200,
+          "receipt": "pi_2"
+        }
+      ],
+      "design": [
+        "receiver",
+        "stripe",
+        2,
+        "drop_after",
+        "stable",
+        "ignore"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": "disconnect"
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 2,
+          "effects": 2,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "APIConnectionError",
+          "outcome": "disconnect"
+        }
+      ],
+      "design": [
+        "receiver",
+        "stripe",
+        2,
+        "drop_after_all",
+        "stable",
+        "ignore"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": "disconnect"
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 2,
+          "effects": 2,
+          "key": "K1",
+          "response": "disconnect"
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 3,
+          "effects": 3,
+          "key": "K1",
+          "response": "disconnect"
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "APIConnectionError",
+          "outcome": "disconnect"
+        },
+        {
+          "outcome": 200,
+          "receipt": "pi_1"
+        }
+      ],
+      "design": [
+        "resubmit",
+        "stripe",
+        0,
+        "drop_after",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": "disconnect"
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 2,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "APIConnectionError",
+          "outcome": "disconnect"
+        },
+        {
+          "outcome": 200,
+          "receipt": "pi_2"
+        }
+      ],
+      "design": [
+        "resubmit",
+        "stripe",
+        0,
+        "drop_after",
+        "fresh",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": "disconnect"
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 2,
+          "effect": 2,
+          "effects": 2,
+          "key": "K2",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "APIConnectionError",
+          "outcome": "disconnect"
+        },
+        {
+          "outcome": 200,
+          "receipt": "pi_2"
+        }
+      ],
+      "design": [
+        "resubmit",
+        "stripe",
+        0,
+        "drop_after",
+        "stable",
+        "ignore"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": "disconnect"
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 2,
+          "effect": 2,
+          "effects": 2,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "APIConnectionError",
+          "outcome": "disconnect"
+        },
+        {
+          "outcome": 200,
+          "receipt": "pi_2"
+        }
+      ],
+      "design": [
+        "resubmit",
+        "stripe",
+        0,
+        "drop_after",
+        "generated",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": "disconnect"
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 2,
+          "effect": 2,
+          "effects": 2,
+          "key": "K2",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "outcome": 200,
+          "receipt": "pi_1"
+        }
+      ],
+      "design": [
+        "automatic_key",
+        "stripe",
+        2,
+        "drop_after",
+        "generated",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": "disconnect"
+        },
+        {
+          "body_sha256": "64d7ff7840e1d343f54199ea6c4f9bb144a427b2db510dd26a5e455ec2409bed",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "outcome": 200,
+          "receipt": "pay_1"
+        }
+      ],
+      "design": [
+        "automatic",
+        "square",
+        "default",
+        "ok",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "ApiError",
+          "outcome": 400
+        }
+      ],
+      "design": [
+        "automatic",
+        "square",
+        "default",
+        "400",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 400
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "outcome": 200,
+          "receipt": "pay_1"
+        }
+      ],
+      "design": [
+        "automatic",
+        "square",
+        "default",
+        "409",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 409
+        },
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "outcome": 200,
+          "receipt": "pay_1"
+        }
+      ],
+      "design": [
+        "automatic",
+        "square",
+        "default",
+        "429",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 429
+        },
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "outcome": 200,
+          "receipt": "pay_1"
+        }
+      ],
+      "design": [
+        "automatic",
+        "square",
+        "default",
+        "503_before",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "outcome": 200,
+          "receipt": "pay_1"
+        }
+      ],
+      "design": [
+        "automatic",
+        "square",
+        "default",
+        "503_after",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "RemoteProtocolError",
+          "outcome": "disconnect"
+        }
+      ],
+      "design": [
+        "automatic",
+        "square",
+        "default",
+        "drop_before",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": "disconnect"
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "RemoteProtocolError",
+          "outcome": "disconnect"
+        }
+      ],
+      "design": [
+        "automatic",
+        "square",
+        "default",
+        "drop_after",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": "disconnect"
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "ApiError",
+          "outcome": 503
+        }
+      ],
+      "design": [
+        "automatic",
+        "square",
+        "default",
+        "503_before_all",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 503
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "ApiError",
+          "outcome": 503
+        }
+      ],
+      "design": [
+        "automatic",
+        "square",
+        "default",
+        "503_after_all",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "RemoteProtocolError",
+          "outcome": "disconnect"
+        }
+      ],
+      "design": [
+        "automatic",
+        "square",
+        "default",
+        "drop_before_all",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": "disconnect"
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "RemoteProtocolError",
+          "outcome": "disconnect"
+        }
+      ],
+      "design": [
+        "automatic",
+        "square",
+        "default",
+        "drop_after_all",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": "disconnect"
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "outcome": 200,
+          "receipt": "pay_1"
+        }
+      ],
+      "design": [
+        "automatic",
+        "square",
+        2,
+        "ok",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "ApiError",
+          "outcome": 400
+        }
+      ],
+      "design": [
+        "automatic",
+        "square",
+        2,
+        "400",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 400
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "outcome": 200,
+          "receipt": "pay_1"
+        }
+      ],
+      "design": [
+        "automatic",
+        "square",
+        2,
+        "409",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 409
+        },
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "outcome": 200,
+          "receipt": "pay_1"
+        }
+      ],
+      "design": [
+        "automatic",
+        "square",
+        2,
+        "429",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 429
+        },
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "outcome": 200,
+          "receipt": "pay_1"
+        }
+      ],
+      "design": [
+        "automatic",
+        "square",
+        2,
+        "503_before",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "outcome": 200,
+          "receipt": "pay_1"
+        }
+      ],
+      "design": [
+        "automatic",
+        "square",
+        2,
+        "503_after",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "RemoteProtocolError",
+          "outcome": "disconnect"
+        }
+      ],
+      "design": [
+        "automatic",
+        "square",
+        2,
+        "drop_before",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": "disconnect"
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "RemoteProtocolError",
+          "outcome": "disconnect"
+        }
+      ],
+      "design": [
+        "automatic",
+        "square",
+        2,
+        "drop_after",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": "disconnect"
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "ApiError",
+          "outcome": 503
+        }
+      ],
+      "design": [
+        "automatic",
+        "square",
+        2,
+        "503_before_all",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": 503
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "ApiError",
+          "outcome": 503
+        }
+      ],
+      "design": [
+        "automatic",
+        "square",
+        2,
+        "503_after_all",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "RemoteProtocolError",
+          "outcome": "disconnect"
+        }
+      ],
+      "design": [
+        "automatic",
+        "square",
+        2,
+        "drop_before_all",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": null,
+          "effects": 0,
+          "key": "K1",
+          "response": "disconnect"
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "RemoteProtocolError",
+          "outcome": "disconnect"
+        }
+      ],
+      "design": [
+        "automatic",
+        "square",
+        2,
+        "drop_after_all",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": "disconnect"
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "outcome": 200,
+          "receipt": "pay_2"
+        }
+      ],
+      "design": [
+        "receiver",
+        "square",
+        2,
+        "503_after",
+        "stable",
+        "ignore"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 2,
+          "effects": 2,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "ApiError",
+          "outcome": 503
+        }
+      ],
+      "design": [
+        "receiver",
+        "square",
+        2,
+        "503_after_all",
+        "stable",
+        "ignore"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 2,
+          "effects": 2,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 3,
+          "effects": 3,
+          "key": "K1",
+          "response": 503
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "ApiError",
+          "outcome": 503
+        },
+        {
+          "outcome": 200,
+          "receipt": "pay_1"
+        }
+      ],
+      "design": [
+        "resubmit",
+        "square",
+        0,
+        "503_after",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 2,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "ApiError",
+          "outcome": 503
+        },
+        {
+          "outcome": 200,
+          "receipt": "pay_2"
+        }
+      ],
+      "design": [
+        "resubmit",
+        "square",
+        0,
+        "503_after",
+        "fresh",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "311709b0542ae98a820b880212e4b1560273ee36f45a3521b84348fb207461c3",
+          "call": 2,
+          "effect": 2,
+          "effects": 2,
+          "key": "K2",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "ApiError",
+          "outcome": 503
+        },
+        {
+          "outcome": 200,
+          "receipt": "pay_2"
+        }
+      ],
+      "design": [
+        "resubmit",
+        "square",
+        0,
+        "503_after",
+        "stable",
+        "ignore"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 503
+        },
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 2,
+          "effect": 2,
+          "effects": 2,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "RemoteProtocolError",
+          "outcome": "disconnect"
+        }
+      ],
+      "design": [
+        "receiver",
+        "square",
+        2,
+        "drop_after",
+        "stable",
+        "ignore"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": "disconnect"
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "RemoteProtocolError",
+          "outcome": "disconnect"
+        }
+      ],
+      "design": [
+        "receiver",
+        "square",
+        2,
+        "drop_after_all",
+        "stable",
+        "ignore"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": "disconnect"
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "RemoteProtocolError",
+          "outcome": "disconnect"
+        },
+        {
+          "outcome": 200,
+          "receipt": "pay_1"
+        }
+      ],
+      "design": [
+        "resubmit",
+        "square",
+        0,
+        "drop_after",
+        "stable",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": "disconnect"
+        },
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 2,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "RemoteProtocolError",
+          "outcome": "disconnect"
+        },
+        {
+          "outcome": 200,
+          "receipt": "pay_2"
+        }
+      ],
+      "design": [
+        "resubmit",
+        "square",
+        0,
+        "drop_after",
+        "fresh",
+        "remember"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": "disconnect"
+        },
+        {
+          "body_sha256": "311709b0542ae98a820b880212e4b1560273ee36f45a3521b84348fb207461c3",
+          "call": 2,
+          "effect": 2,
+          "effects": 2,
+          "key": "K2",
+          "response": 200
+        }
+      ]
+    },
+    {
+      "calls": [
+        {
+          "error": "RemoteProtocolError",
+          "outcome": "disconnect"
+        },
+        {
+          "outcome": 200,
+          "receipt": "pay_2"
+        }
+      ],
+      "design": [
+        "resubmit",
+        "square",
+        0,
+        "drop_after",
+        "stable",
+        "ignore"
+      ],
+      "posts": [
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 1,
+          "effect": 1,
+          "effects": 1,
+          "key": "K1",
+          "response": "disconnect"
+        },
+        {
+          "body_sha256": "0d92d7c2af25608f034c8a7b8531c61837993d77b696f8edfd933cc55e56df14",
+          "call": 2,
+          "effect": 2,
+          "effects": 2,
+          "key": "K1",
+          "response": 200
+        }
+      ]
+    }
+  ],
+  "versions": {
+    "annotated-types": "0.8.0",
+    "anyio": "4.16.0",
+    "certifi": "2026.11.20",
+    "charset-normalizer": "3.5.3",
+    "h11": "0.16.0",
+    "httpcore": "1.0.9",
+    "httpx": "0.29.0",
+    "idna": "3.22",
+    "pydantic": "2.14.4",
+    "pydantic-core": "2.50.5",
+    "requests": "2.34.2",
+    "squareup": "47.0.0.20261216",
+    "stripe": "17.2.0",
+    "typing-extensions": "4.16.0",
+    "typing-inspection": "0.4.5",
+    "urllib3": "2.8.1"
+  }
+}

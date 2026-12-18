@@ -8,6 +8,12 @@
 
 *Figure 1.* The shortest trace exposing the injected [lost-refund fault](verification/faults.py). Only 12 of 137,560 sequences in this experiment expose it. The unmodified implementation follows the upper branch.
 
+## Three 503 responses, three possible outcomes
+
+Two released payment clients issued **126 HTTP POSTs in 72 controlled episodes**. A persistent 503 may hide zero, one or three effects in the local ledger even with an identical request key and body. The measurement uses real clients and a loopback server with dummy data. Neither provider received a request. Separate payment-level statistics from GoCardless and the CFPB cannot resolve those individual deliveries.
+
+[SDK traces and controls](payments/) · [Effect-count ambiguity and public payment data](retry/) · [Interactive comparison](https://zou-zhongyuan.github.io/labs/checkout/#retries)
+
 ## Do seven probes transfer across implementations?
 
 We executed **four published libraries under six configurations** on fresh copies of the same 46 histories. A callback can reveal a cached response, a conflict or an invocation. The table counts a pair if any probe distinguishes its two histories using that handling class and the result code.
@@ -32,7 +38,7 @@ A separate [event-key audit](evidence/#field-audit-of-candidate-event-keys) scan
 | Which faults escape an extra callback? | Compare an independent specification with the implementation and eight separate fault adapters | A legal prefix plus any one operation exposes 6/8 faults. All words of length 1–4 expose 8/8. |
 | Can a serial order explain both replies and the journal? | Race two SQLite writers and force a stale read in a split-write control | Atomic transactions match in 32/32 runs, split writes in 8/32. All ten process-exit retries match one delivery. |
 
-The first result generalizes within the stated model. For **n ≥ 3 IDs and q ≥ 2 payment amounts**, the smallest fixed set contains **n(q + 1) − 2** probes. [The proof](OBSERVABILITY.md) combines a construction with a finite lower-bound certificate. The other two rows describe executed experiments.
+The first result generalizes within the stated model. For **n ≥ 3 IDs and q ≥ 2 payment amounts**, the smallest fixed set contains **n(q + 1) − 2** probes. [The proof](OBSERVABILITY.md) combines a construction with a finite lower-bound certificate. The other two rows describe executed experiments. [Using the visible group and earlier responses](retry/#shared-label-specific-and-adaptive-plans) reduces the worst-case number of probes from seven to four under validation and from eleven to five for whole-event identity, with a fresh replica for every probe.
 
 ## Reproduce
 
@@ -43,6 +49,9 @@ python3 order_flow.py
 python3 -m unittest discover -v
 python3 observability.py --check
 python3 -m evidence.probes --check
+python3 -m payments.audit
+python3 -m retry.ambiguity --check
+python3 -m retry.plans --check
 python3 -m verification --check
 python3 -m durable.experiment --check
 ```

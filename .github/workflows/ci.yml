@@ -48,3 +48,17 @@ jobs:
       - run: >-
           python -m pip install --require-hashes --only-binary=:all: -r external/requirements.txt
       - run: python -m external.study --check
+  payments:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - run: >-
+          python -m pip install --require-hashes --only-binary=:all: -r payments/requirements.txt
+      - run: python -m payments.audit
+      - run: python -m payments.study --check
+      - run: python -m retry.ambiguity --check
+      - run: python -m retry.plans --check
