@@ -1,0 +1,635 @@
+{
+  "full": {
+    "ceiling": 216,
+    "curve": [
+      {
+        "best": 0,
+        "greedy_best": 0,
+        "greedy_worst": 0,
+        "optima": 1,
+        "random_mean": 0.0,
+        "size": 0
+      },
+      {
+        "best": 122,
+        "greedy_best": 122,
+        "greedy_worst": 122,
+        "optima": 3,
+        "random_mean": 105.0,
+        "size": 1
+      },
+      {
+        "best": 172,
+        "greedy_best": 172,
+        "greedy_worst": 172,
+        "optima": 12,
+        "random_mean": 147.117647,
+        "size": 2
+      },
+      {
+        "best": 192,
+        "greedy_best": 190,
+        "greedy_worst": 190,
+        "optima": 8,
+        "random_mean": 167.867647,
+        "size": 3
+      },
+      {
+        "best": 204,
+        "greedy_best": 204,
+        "greedy_worst": 204,
+        "optima": 36,
+        "random_mean": 180.722549,
+        "size": 4
+      },
+      {
+        "best": 211,
+        "greedy_best": 211,
+        "greedy_worst": 211,
+        "optima": 24,
+        "random_mean": 189.867647,
+        "size": 5
+      },
+      {
+        "best": 214,
+        "greedy_best": 214,
+        "greedy_worst": 214,
+        "optima": 120,
+        "random_mean": 196.709922,
+        "size": 6
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 72,
+        "random_mean": 201.880845,
+        "size": 7
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 852,
+        "random_mean": 205.778281,
+        "size": 8
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 3806,
+        "random_mean": 208.699548,
+        "size": 9
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 8847,
+        "random_mean": 210.87632,
+        "size": 10
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 12240,
+        "random_mean": 212.488688,
+        "size": 11
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 10846,
+        "random_mean": 213.674855,
+        "size": 12
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 6456,
+        "random_mean": 214.539216,
+        "size": 13
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 2664,
+        "random_mean": 215.158824,
+        "size": 14
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 768,
+        "random_mean": 215.588235,
+        "size": 15
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 150,
+        "random_mean": 215.862745,
+        "size": 16
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 18,
+        "random_mean": 216.0,
+        "size": 17
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 1,
+        "random_mean": 216.0,
+        "size": 18
+      }
+    ],
+    "min_for_ceiling": 7
+  },
+  "merged_errors": {
+    "ceiling": 216,
+    "curve": [
+      {
+        "best": 0,
+        "greedy_best": 0,
+        "greedy_worst": 0,
+        "optima": 1,
+        "random_mean": 0.0,
+        "size": 0
+      },
+      {
+        "best": 72,
+        "greedy_best": 72,
+        "greedy_worst": 72,
+        "optima": 3,
+        "random_mean": 51.333333,
+        "size": 1
+      },
+      {
+        "best": 117,
+        "greedy_best": 117,
+        "greedy_worst": 117,
+        "optima": 21,
+        "random_mean": 91.333333,
+        "size": 2
+      },
+      {
+        "best": 156,
+        "greedy_best": 152,
+        "greedy_worst": 152,
+        "optima": 20,
+        "random_mean": 122.264706,
+        "size": 3
+      },
+      {
+        "best": 182,
+        "greedy_best": 178,
+        "greedy_worst": 178,
+        "optima": 15,
+        "random_mean": 146.005882,
+        "size": 4
+      },
+      {
+        "best": 195,
+        "greedy_best": 195,
+        "greedy_worst": 195,
+        "optima": 30,
+        "random_mean": 164.09944,
+        "size": 5
+      },
+      {
+        "best": 203,
+        "greedy_best": 203,
+        "greedy_worst": 203,
+        "optima": 36,
+        "random_mean": 177.798643,
+        "size": 6
+      },
+      {
+        "best": 207,
+        "greedy_best": 207,
+        "greedy_worst": 207,
+        "optima": 552,
+        "random_mean": 188.110106,
+        "size": 7
+      },
+      {
+        "best": 211,
+        "greedy_best": 211,
+        "greedy_worst": 211,
+        "optima": 216,
+        "random_mean": 195.832579,
+        "size": 8
+      },
+      {
+        "best": 213,
+        "greedy_best": 213,
+        "greedy_worst": 213,
+        "optima": 864,
+        "random_mean": 201.591855,
+        "size": 9
+      },
+      {
+        "best": 215,
+        "greedy_best": 215,
+        "greedy_worst": 215,
+        "optima": 648,
+        "random_mean": 205.871795,
+        "size": 10
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 648,
+        "random_mean": 209.041478,
+        "size": 11
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 1620,
+        "random_mean": 211.378474,
+        "size": 12
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 1854,
+        "random_mean": 213.088235,
+        "size": 13
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 1251,
+        "random_mean": 214.319608,
+        "size": 14
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 524,
+        "random_mean": 215.176471,
+        "size": 15
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 132,
+        "random_mean": 215.72549,
+        "size": 16
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 18,
+        "random_mean": 216.0,
+        "size": 17
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 1,
+        "random_mean": 216.0,
+        "size": 18
+      }
+    ],
+    "min_for_ceiling": 11
+  },
+  "pairs": 216,
+  "replay_only": {
+    "ceiling": 216,
+    "curve": [
+      {
+        "best": 0,
+        "greedy_best": 0,
+        "greedy_worst": 0,
+        "optima": 1,
+        "random_mean": 0.0,
+        "size": 0
+      },
+      {
+        "best": 65,
+        "greedy_best": 65,
+        "greedy_worst": 65,
+        "optima": 6,
+        "random_mean": 43.333333,
+        "size": 1
+      },
+      {
+        "best": 117,
+        "greedy_best": 117,
+        "greedy_worst": 117,
+        "optima": 15,
+        "random_mean": 78.784314,
+        "size": 2
+      },
+      {
+        "best": 156,
+        "greedy_best": 156,
+        "greedy_worst": 156,
+        "optima": 20,
+        "random_mean": 107.647059,
+        "size": 3
+      },
+      {
+        "best": 182,
+        "greedy_best": 182,
+        "greedy_worst": 182,
+        "optima": 15,
+        "random_mean": 131.031373,
+        "size": 4
+      },
+      {
+        "best": 195,
+        "greedy_best": 195,
+        "greedy_worst": 195,
+        "optima": 6,
+        "random_mean": 149.883754,
+        "size": 5
+      },
+      {
+        "best": 203,
+        "greedy_best": 203,
+        "greedy_worst": 203,
+        "optima": 18,
+        "random_mean": 165.006787,
+        "size": 6
+      },
+      {
+        "best": 207,
+        "greedy_best": 207,
+        "greedy_worst": 207,
+        "optima": 72,
+        "random_mean": 177.076923,
+        "size": 7
+      },
+      {
+        "best": 211,
+        "greedy_best": 211,
+        "greedy_worst": 211,
+        "optima": 54,
+        "random_mean": 186.660633,
+        "size": 8
+      },
+      {
+        "best": 213,
+        "greedy_best": 213,
+        "greedy_worst": 213,
+        "optima": 216,
+        "random_mean": 194.228959,
+        "size": 9
+      },
+      {
+        "best": 215,
+        "greedy_best": 215,
+        "greedy_worst": 215,
+        "optima": 162,
+        "random_mean": 200.170437,
+        "size": 10
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 162,
+        "random_mean": 204.802413,
+        "size": 11
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 675,
+        "random_mean": 208.380737,
+        "size": 12
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 1134,
+        "random_mean": 211.107843,
+        "size": 13
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 987,
+        "random_mean": 213.139216,
+        "size": 14
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 478,
+        "random_mean": 214.588235,
+        "size": 15
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 129,
+        "random_mean": 215.529412,
+        "size": 16
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 18,
+        "random_mean": 216.0,
+        "size": 17
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 1,
+        "random_mean": 216.0,
+        "size": 18
+      }
+    ],
+    "min_for_ceiling": 11
+  },
+  "status_only": {
+    "ceiling": 216,
+    "curve": [
+      {
+        "best": 0,
+        "greedy_best": 0,
+        "greedy_worst": 0,
+        "optima": 1,
+        "random_mean": 0.0,
+        "size": 0
+      },
+      {
+        "best": 72,
+        "greedy_best": 72,
+        "greedy_worst": 72,
+        "optima": 3,
+        "random_mean": 51.333333,
+        "size": 1
+      },
+      {
+        "best": 117,
+        "greedy_best": 117,
+        "greedy_worst": 117,
+        "optima": 21,
+        "random_mean": 91.333333,
+        "size": 2
+      },
+      {
+        "best": 156,
+        "greedy_best": 152,
+        "greedy_worst": 152,
+        "optima": 20,
+        "random_mean": 122.264706,
+        "size": 3
+      },
+      {
+        "best": 182,
+        "greedy_best": 178,
+        "greedy_worst": 178,
+        "optima": 15,
+        "random_mean": 146.005882,
+        "size": 4
+      },
+      {
+        "best": 195,
+        "greedy_best": 195,
+        "greedy_worst": 195,
+        "optima": 30,
+        "random_mean": 164.09944,
+        "size": 5
+      },
+      {
+        "best": 203,
+        "greedy_best": 203,
+        "greedy_worst": 203,
+        "optima": 36,
+        "random_mean": 177.798643,
+        "size": 6
+      },
+      {
+        "best": 207,
+        "greedy_best": 207,
+        "greedy_worst": 207,
+        "optima": 552,
+        "random_mean": 188.110106,
+        "size": 7
+      },
+      {
+        "best": 211,
+        "greedy_best": 211,
+        "greedy_worst": 211,
+        "optima": 216,
+        "random_mean": 195.832579,
+        "size": 8
+      },
+      {
+        "best": 213,
+        "greedy_best": 213,
+        "greedy_worst": 213,
+        "optima": 864,
+        "random_mean": 201.591855,
+        "size": 9
+      },
+      {
+        "best": 215,
+        "greedy_best": 215,
+        "greedy_worst": 215,
+        "optima": 648,
+        "random_mean": 205.871795,
+        "size": 10
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 648,
+        "random_mean": 209.041478,
+        "size": 11
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 1620,
+        "random_mean": 211.378474,
+        "size": 12
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 1854,
+        "random_mean": 213.088235,
+        "size": 13
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 1251,
+        "random_mean": 214.319608,
+        "size": 14
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 524,
+        "random_mean": 215.176471,
+        "size": 15
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 132,
+        "random_mean": 215.72549,
+        "size": 16
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 18,
+        "random_mean": 216.0,
+        "size": 17
+      },
+      {
+        "best": 216,
+        "greedy_best": 216,
+        "greedy_worst": 216,
+        "optima": 1,
+        "random_mean": 216.0,
+        "size": 18
+      }
+    ],
+    "min_for_ceiling": 11
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "bpi2019": {
+    "cases": 251734,
+    "different_from_first": 274260,
+    "keys": {
+      "id": {
+        "affected_cases": 0,
+        "distinct": 1595923,
+        "excess_rows": 0,
+        "tied_pairs": 0
+      },
+      "label": {
+        "affected_cases": 22438,
+        "distinct": 1305391,
+        "excess_rows": 290532,
+        "tied_pairs": 13721993
+      },
+      "label_time": {
+        "affected_cases": 5089,
+        "distinct": 1415010,
+        "excess_rows": 180913,
+        "tied_pairs": 1201513
+      },
+      "label_value": {
+        "affected_cases": 22376,
+        "distinct": 1342524,
+        "excess_rows": 253399,
+        "tied_pairs": 7113528
+      },
+      "label_value_time": {
+        "affected_cases": 5025,
+        "distinct": 1463017,
+        "excess_rows": 132906,
+        "tied_pairs": 576980
+      }
+    },
+    "multiple_row_cases": 248899,
+    "rows": 1595923,
+    "same_as_first": 16272
+  },
+  "retail1": {
+    "cases": 28816,
+    "different_from_first": 6665,
+    "keys": {
+      "id": {
+        "affected_cases": 0,
+        "distinct": 525461,
+        "excess_rows": 0,
+        "tied_pairs": 0
+      },
+      "label": {
+        "affected_cases": 3670,
+        "distinct": 512126,
+        "excess_rows": 13335,
+        "tied_pairs": 14929
+      },
+      "label_time": {
+        "affected_cases": 3668,
+        "distinct": 512129,
+        "excess_rows": 13332,
+        "tied_pairs": 14926
+      },
+      "label_value": {
+        "affected_cases": 2539,
+        "distinct": 518595,
+        "excess_rows": 6866,
+        "tied_pairs": 7398
+      },
+      "label_value_time": {
+        "affected_cases": 2538,
+        "distinct": 518596,
+        "excess_rows": 6865,
+        "tied_pairs": 7397
+      }
+    },
+    "multiple_row_cases": 20811,
+    "rows": 525461,
+    "same_as_first": 6670
+  },
+  "retail2": {
+    "cases": 25900,
+    "different_from_first": 5557,
+    "keys": {
+      "id": {
+        "affected_cases": 0,
+        "distinct": 541910,
+        "excess_rows": 0,
+        "tied_pairs": 0
+      },
+      "label": {
+        "affected_cases": 2864,
+        "distinct": 531226,
+        "excess_rows": 10684,
+        "tied_pairs": 12204
+      },
+      "label_time": {
+        "affected_cases": 2864,
+        "distinct": 531233,
+        "excess_rows": 10677,
+        "tied_pairs": 12196
+      },
+      "label_value": {
+        "affected_cases": 1935,
+        "distinct": 536639,
+        "excess_rows": 5271,
+        "tied_pairs": 5963
+      },
+      "label_value_time": {
+        "affected_cases": 1935,
+        "distinct": 536640,
+        "excess_rows": 5270,
+        "tied_pairs": 5962
+      }
+    },
+    "multiple_row_cases": 20059,
+    "rows": 541910,
+    "same_as_first": 5127
+  }
+}

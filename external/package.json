@@ -1,0 +1,12 @@
+{
+  "name": "checkout-replication",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@node-idempotency/core": "1.1.0",
+    "@node-idempotency/storage-adapter-memory": "1.0.5",
+    "express": "5.3.0",
+    "express-idempotency": "2.1.0",
+    "express-idempotency-middleware": "3.0.0"
+  }
+}

@@ -31,3 +31,20 @@ jobs:
         run: python -m verification --check
       - name: Exercise competing writers and abrupt process exits
         run: python -m durable.experiment --check
+      - name: Compare probe budgets and projections
+        run: python -m evidence.probes --check
+  middleware:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm ci --prefix external --ignore-scripts --no-audit --no-fund
+      - run: >-
+          python -m pip install --require-hashes --only-binary=:all: -r external/requirements.txt
+      - run: python -m external.study --check
