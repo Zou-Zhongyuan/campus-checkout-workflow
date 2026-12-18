@@ -45,5 +45,6 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci --prefix external --ignore-scripts --no-audit --no-fund
-      - run: python -m pip install --require-hashes --only-binary=:all: -r external/requirements.txt
+      - run: >-
+          python -m pip install --require-hashes --only-binary=:all: -r external/requirements.txt
       - run: python -m external.study --check
